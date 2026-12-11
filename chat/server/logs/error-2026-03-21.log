@@ -1,0 +1,162 @@
+[2026-03-21 11:13:26] error: Erro na validação do token do HQ: TokenExpiredError: jwt expired
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:190:21
+    at getSecret (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:101:10)
+    at authStaff (/home/marcos/GitKatayama/portifolio/chat/server/src/shared/middlewares/authStaff.ts:33:29)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:342:13)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:297:9
+    at processParams (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:582:12)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:291:5)
+    at Function.handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:186:3) {
+  expiredAt: 2026-03-15T05:59:41.000Z
+}
+[2026-03-21 11:13:26] error: Erro na validação do token do HQ: TokenExpiredError: jwt expired
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:190:21
+    at getSecret (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:101:10)
+    at authStaff (/home/marcos/GitKatayama/portifolio/chat/server/src/shared/middlewares/authStaff.ts:33:29)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:342:13)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:297:9
+    at processParams (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:582:12)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:291:5)
+    at Function.handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:186:3) {
+  expiredAt: 2026-03-15T05:59:41.000Z
+}
+[2026-03-21 12:08:10] error: Unexpected Error: PrismaClientValidationError: 
+Invalid `db.empresa.create()` invocation in
+/home/marcos/GitKatayama/portifolio/chat/server/src/modules/empresas/repositories/EmpresaRepository.ts:60:27
+
+  57 const plano = await db.plano.findUnique({ where: { id: data.planoId } })
+  58 if (!plano) throw new Error('Plano selecionado não existe.') // Fallback de segurança
+  59 
+→ 60 return db.empresa.create({
+       data: {
+         razaoSocial: "CAHETEL-TG COMERCIO DE ALIMENTOS LTDA",
+         nomeFantasia: "MC DONALDS",
+         slug: "mc-donalds-01525323000757",
+         logoUrl: "",
+         cnpj: "01.525.323/0007-57",
+         inscricaoEstadual: "",
+         inscricaoMunicipal: "",
+         cnae: "5611203",
+         regimeTributario: "",
+         telefoneContato: "4430415354",
+         emailContato: "",
+         siteEmpresa: "",
+         endereco: "AVENIDA TUIUTI 710",
+         numeroEndereco: "710",
+         complementoEndereco: "LOJA Q-01",
+         bairro: "VILA MORANGUEIRA",
+         cidade: "MARINGA",
+         estado: "PR",
+         cep: "87040900",
+         pais: "BR",
+         nomeResponsavel: "joao",
+         emailResponsavel: "katayama.marcos@gmail.com",
+         cpfResponsavel: "",
+         roleResponsavel: "",
+         nomeFinanceiro: "",
+         emailFinanceiro: "",
+         planoId: 1,
+         isActive: true,
+         numero: "710",
+         ~~~~~~
+         complemento: "LOJA Q-01",
+         telefone: "",
+         email: "",
+         criadoPor: "8e730dfb-0e55-48f3-b524-893e88054423",
+         criadoEm: new Date("2026-03-21T15:08:09.985Z"),
+         usuarios: {
+           create: {
+             nome: "joao",
+             email: "katayama.marcos@gmail.com",
+             senha: "$2b$10$S4v.f5R3sNx0WL1Q5vdVBuAXABdkNjkUEM52OmN8zSABEawsCtNg2",
+             role: "ADMIN",
+             resetToken: "83a48c977ae94a5d75489bb56817291f117661b57773ccf02a0703086aca9579",
+             resetTokenExpires: new Date("2026-03-28T15:08:09.985Z"),
+             criadoEm: new Date("2026-03-21T15:08:09.985Z"),
+             criadoPor: "8e730dfb-0e55-48f3-b524-893e88054423"
+           }
+         },
+         assinatura: {
+           create: {
+             planoId: 1,
+             status: "ATIVA",
+             inicioPeriodoAtual: new Date("2026-03-21T15:08:09.985Z"),
+             fimPeriodoAtual: new Date("2026-04-20T15:08:09.985Z"),
+             criadoEm: new Date("2026-03-21T15:08:09.985Z"),
+             criadoPor: "8e730dfb-0e55-48f3-b524-893e88054423"
+           }
+         },
+         faturas: {
+           create: {
+             valor: 99.9,
+             status: "ABERTA",
+             dataVencimento: new Date("2026-03-24T15:08:09.985Z"),
+             criadoEm: new Date("2026-03-21T15:08:09.985Z"),
+             criadoPor: "8e730dfb-0e55-48f3-b524-893e88054423"
+           }
+         },
+     ?   id?: String,
+     ?   gatewayPagamentoId?: String | Null,
+     ?   timezone?: String | Null,
+     ?   atualizadoEm?: DateTime | Null,
+     ?   atualizadoPor?: String | Null,
+     ?   deletadoEm?: DateTime | Null,
+     ?   deletadoPor?: String | Null,
+     ?   tickets?: TicketUncheckedCreateNestedManyWithoutEmpresaInput,
+     ?   statusInterno?: StatusInternoUncheckedCreateNestedManyWithoutEmpresaInput,
+     ?   contatos?: ContatoUncheckedCreateNestedManyWithoutEmpresaInput,
+     ?   tags?: TagUncheckedCreateNestedManyWithoutEmpresaInput,
+     ?   contratosEmpresariais?: EmpresaContratoUncheckedCreateNestedManyWithoutEmpresaInput
+       }
+     })
+
+Unknown argument `numero`. Available options are marked with ?.
+    at ar (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:14:1379)
+    at zr.handleRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7815)
+    at zr.handleAndLogRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7467)
+    at zr.request (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7174)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:79:5816)
+    at async CreateEmpresaService.execute (/home/marcos/GitKatayama/portifolio/chat/server/src/modules/empresas/services/CreateEmpresaService.ts:37:28)
+    at async createEmpresa (/home/marcos/GitKatayama/portifolio/chat/server/src/modules/empresas/controllers/empresaController.ts:32:21) {
+  clientVersion: '7.4.0'
+}
+[2026-03-21 12:22:08] error: Unexpected Error: PrismaClientKnownRequestError: 
+Invalid `db.empresa.create()` invocation in
+/home/marcos/GitKatayama/portifolio/chat/server/src/modules/empresas/repositories/EmpresaRepository.ts:60:27
+
+  57 const plano = await db.plano.findUnique({ where: { id: data.planoId } })
+  58 if (!plano) throw new Error('Plano selecionado não existe.') // Fallback de segurança
+  59 
+→ 60 return db.empresa.create(
+Unique constraint failed on the fields: (`email`)
+    at zr.handleRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:8172)
+    at zr.handleAndLogRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7467)
+    at zr.request (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7174)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:79:5816)
+    at async CreateEmpresaService.execute (/home/marcos/GitKatayama/portifolio/chat/server/src/modules/empresas/services/CreateEmpresaService.ts:37:28)
+    at async createEmpresa (/home/marcos/GitKatayama/portifolio/chat/server/src/modules/empresas/controllers/empresaController.ts:32:21) {
+  code: 'P2002',
+  meta: {
+    modelName: 'Empresa',
+    driverAdapterError: DriverAdapterError: UniqueConstraintViolation
+        at PgTransaction.onError (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:651:11)
+        at PgTransaction.performIO (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:646:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async PgTransaction.queryRaw (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:566:30)
+        at async o (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:25519)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43522)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43962)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:42468)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:45151)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:44963) {
+      cause: [Object]
+    }
+  },
+  clientVersion: '7.4.0'
+}

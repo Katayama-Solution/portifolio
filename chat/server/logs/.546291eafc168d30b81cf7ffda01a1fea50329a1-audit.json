@@ -1,0 +1,100 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 180
+    },
+    "auditLog": "logs/.546291eafc168d30b81cf7ffda01a1fea50329a1-audit.json",
+    "files": [
+        {
+            "date": 1772150768437,
+            "name": "logs/connectdesk-2026-02-26.log",
+            "hash": "2d85142dd9d7e9fdb25c7c6ae1d7ee78029143999afd9dd6d138bb2255217c66"
+        },
+        {
+            "date": 1772495464320,
+            "name": "logs/connectdesk-2026-03-02.log",
+            "hash": "11b496fefcba55245f6706e0118e78ddd2f2f84865257a2516d5299a713497de"
+        },
+        {
+            "date": 1772581561094,
+            "name": "logs/connectdesk-2026-03-03.log",
+            "hash": "cc97880fcb3e3aa6288cdff2a9da7fb9f39c80514ea6051ddbea49dbfb6e0bf7"
+        },
+        {
+            "date": 1772665297901,
+            "name": "logs/connectdesk-2026-03-04.log",
+            "hash": "fb964108125297875bf0986818760b3c050be71f28901cd03d7da95c8ca396ad"
+        },
+        {
+            "date": 1772892768573,
+            "name": "logs/connectdesk-2026-03-07.log",
+            "hash": "fde4a338345a0512cf59405a8e710a548558e5ebd9b1a920ab3ab3dfc7f190ea"
+        },
+        {
+            "date": 1772974587332,
+            "name": "logs/connectdesk-2026-03-08.log",
+            "hash": "a8fd699f931f74e5f86062381443a1ac86668509616f0be4fd2903b1bafc0126"
+        },
+        {
+            "date": 1773100431463,
+            "name": "logs/connectdesk-2026-03-09.log",
+            "hash": "2fd0b3c631857ec824d16f51d54cbc512c1ed03354646a705b0fc1ce0091ecbf"
+        },
+        {
+            "date": 1773270457391,
+            "name": "logs/connectdesk-2026-03-11.log",
+            "hash": "df5c2603edef44e20a3c89c9e096a50d9f9d7143a3d1dde9318bd3d6eb3ad4be"
+        },
+        {
+            "date": 1773360004572,
+            "name": "logs/connectdesk-2026-03-12.log",
+            "hash": "a38aa669edb73e3957809d9e7ba156d8251f1d1142bec6170bfd489d3447c431"
+        },
+        {
+            "date": 1773510761769,
+            "name": "logs/connectdesk-2026-03-14.log",
+            "hash": "9f5abe4fe2897191d82ee8bad61074f4663f37829496bab0335ba9a80b82d860"
+        },
+        {
+            "date": 1774102406335,
+            "name": "logs/connectdesk-2026-03-21.log",
+            "hash": "2a8604f3a75f23485b1a143dd452a5a25ff8f5e4795e2c3942c72e74523f5594"
+        },
+        {
+            "date": 1774196024988,
+            "name": "logs/connectdesk-2026-03-22.log",
+            "hash": "7f639289e5c67ac2a84b0954b57a067ebccd359ec05b63578e87e53e94fe6b0b"
+        },
+        {
+            "date": 1774475670053,
+            "name": "logs/connectdesk-2026-03-25.log",
+            "hash": "4589a24bb253941e1ae66de100afd479194ae773cd2904bd6445431148634889"
+        },
+        {
+            "date": 1774562386122,
+            "name": "logs/connectdesk-2026-03-26.log",
+            "hash": "c01a193648ba821697de8beae75b18c1d7082037c9873f67682e77fcdabe7037"
+        },
+        {
+            "date": 1774652166620,
+            "name": "logs/connectdesk-2026-03-27.log",
+            "hash": "17021f33ff41a173cd6f8f3be9eb5640e314e77946adb8ce4f838ef169c3c72e"
+        },
+        {
+            "date": 1774707150255,
+            "name": "logs/connectdesk-2026-03-28.log",
+            "hash": "52dbc002a501f7d8fa0e1b526abff8921375197a93b9666f93dd72cd77ec406a"
+        },
+        {
+            "date": 1774867469134,
+            "name": "logs/connectdesk-2026-03-30.log",
+            "hash": "fbb5e22b4662a6b161069dde47bc45cbe43a17ca3771d8266a331504c271120f"
+        },
+        {
+            "date": 1776721626839,
+            "name": "logs/connectdesk-2026-04-20.log",
+            "hash": "5030758f6bfbae5cc2413cad2cb4638f316cc15b210593fc070a56b978b0b8dc"
+        }
+    ],
+    "hashType": "sha256"
+}

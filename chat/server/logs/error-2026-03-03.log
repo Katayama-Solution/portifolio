@@ -1,0 +1,24 @@
+[2026-03-03 22:02:39] error: Erro na validação do token do HQ. IP: ::1 | Rota: /api/hq/staff
+[2026-03-03 22:02:39] error: Erro na validação do token do HQ. IP: ::1 | Rota: /api/hq/staff
+[2026-03-03 22:02:51] error: Erro interno no login do HQ: TypeError: Cannot read properties of undefined (reading 'findUnique')
+    at loginHq (/home/marcos/GitKatayama/portifolio/chat/server/src/controllers/hq/authHqController.ts:17:43)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:117:3)
+    at handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:295:15
+    at processParams (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:582:12)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:291:5)
+    at Function.handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:186:3)
+[2026-03-03 22:02:57] error: Erro interno no login do HQ: TypeError: Cannot read properties of undefined (reading 'findUnique')
+    at loginHq (/home/marcos/GitKatayama/portifolio/chat/server/src/controllers/hq/authHqController.ts:17:43)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:117:3)
+    at handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:295:15
+    at processParams (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:582:12)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:291:5)
+    at Function.handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:186:3)

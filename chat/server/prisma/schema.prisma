@@ -1,23 +1,624 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// prisma/schema.prisma
 
 generator client {
-  provider = "prisma-client"
-  output   = "../prisma/generated/prisma"
-  engineType      = "client" // enable Prisma ORM without Rust
+    provider = "prisma-client-js"
+    output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+    provider = "postgresql"
 }
 
-model Message {
-  id        String   @id @default(uuid())
-  text      String
-  author    String
-  room      String   @default("general")
-  createdAt DateTime @default(now())
+// ==========================================
+// 1. USUÁRIOS INTERNO
+// ==========================================
+
+enum StaffRole {
+    OWNER
+    SUPPORT
+    BILLING
+}
+
+model Staff {
+    id                String    @id @default(uuid())
+    nome              String
+    email             String    @unique
+    senha             String
+    resetToken        String?
+    resetTokenExpires DateTime?
+    role              StaffRole @default(SUPPORT)
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+}
+
+// ==========================================
+// 2. PLANOS E EMPRESAS
+// ==========================================
+
+model Plano {
+    id          Int    @id @default(autoincrement())
+    nome        String
+    maxUsuarios Int
+    valor       Float
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    empresas    Empresa[]
+    assinaturas Assinatura[]
+}
+
+model Empresa {
+    id String @id @default(uuid())
+
+    // Identificação
+    razaoSocial  String
+    nomeFantasia String?
+    slug         String  @unique
+    logoUrl      String?
+
+    // Documentos
+    cnpj               String? @unique
+    inscricaoEstadual  String?
+    inscricaoMunicipal String?
+    cnae               String?
+    regimeTributario   String?
+
+    // Contato
+    telefoneContato String?
+    emailContato    String?
+    siteEmpresa     String?
+
+    // Endereço
+    endereco            String?
+    numeroEndereco      String?
+    complementoEndereco String?
+    bairro              String?
+    cidade              String?
+    estado              String?
+    cep                 String?
+    pais                String? @default("BR")
+
+    // Responsável pela conta
+    nomeResponsavel  String?
+    emailResponsavel String?
+    cpfResponsavel   String?
+    roleResponsavel  String?
+
+    // Financeiro
+    nomeFinanceiro  String?
+    emailFinanceiro String?
+
+    // Gateway de Pagamento
+    gatewayPagamentoId String? @unique
+
+    // Plano
+    planoId Int
+    plano   Plano @relation(fields: [planoId], references: [id])
+
+    // Controle do sistema
+    timezone String? @default("America/Sao_Paulo")
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    // Configurações do WhatsApp Oficial (Meta)
+    waToken      String? // Permanent Access Token
+    waPhoneId    String? @unique // Phone Number ID
+    waBusinessId String? // WhatsApp Business Account ID
+
+    // Relacionomentos
+    vinculosUsuarios UsuarioEmpresa[]
+    tickets          Ticket[]
+    statusInterno    StatusInterno[]
+    contatos         Contato[]
+    tags             Tag[]
+
+    // Financeiro e Jurídico
+    assinatura            Assinatura?
+    faturas               Fatura[]
+    contratosEmpresariais EmpresaContrato[]
+
+    // Widget
+    publicToken    String          @unique @default(dbgenerated("gen_random_uuid()")) // Um token único para o Widget
+    widgetConfig   Json? // Para guardar cores, mensagem de saudação, etc.
+    statusExternos StatusExterno[]
+}
+
+// ==========================================
+// 3. FINANCEIRO E ASSINATURAS
+// ==========================================
+
+enum AssinaturaStatus {
+    ATIVA
+    ATRASADA
+    CANCELADA
+    TESTE
+}
+
+model Assinatura {
+    id        String  @id @default(uuid())
+    empresaId String  @unique
+    empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+    planoId Int
+    plano   Plano @relation(fields: [planoId], references: [id])
+
+    status                 AssinaturaStatus @default(ATIVA)
+    inicioPeriodoAtual     DateTime
+    fimPeriodoAtual        DateTime
+    cancelarNoFimDoPeriodo Boolean          @default(false)
+
+    gatewayAssinaturaId String? @unique // ID da assinatura lá no Asaas/Stripe
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+}
+
+enum FaturaStatus {
+    ABERTA
+    PAGA
+    FALHOU
+    CANCELADA
+}
+
+model Fatura {
+    id        String  @id @default(uuid())
+    empresaId String
+    empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+    valor  Float
+    status FaturaStatus @default(ABERTA)
+
+    dataVencimento DateTime // Data de Vencimento
+    pagoEm         DateTime? // Quando o webhook confirmou o pagamento
+
+    gatewayFaturaId String? @unique // ID da cobrança lá no Asaas/Stripe
+    gatewayUrl      String? // Link mágico para o cliente abrir o Boleto/PIX
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    @@index([empresaId])
+}
+
+// ==========================================
+// 4. CONTRATOS E COMPLIANCE
+// ==========================================
+
+model ModeloContrato {
+    id       String @id @default(uuid())
+    titulo   String // Ex: "Termos de Uso v1.0", "Contrato SLA 2026"
+    conteudo String @db.Text // O texto jurídico (pode ser Markdown ou HTML)
+    versao   String // Ex: "1.0"
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    empresaContratos EmpresaContrato[]
+}
+
+model EmpresaContrato {
+    id        String  @id @default(uuid())
+    empresaId String
+    empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+    modeloContratoId String
+    modeloContrato   ModeloContrato @relation(fields: [modeloContratoId], references: [id])
+
+    // Auditoria Jurídica de Aceite
+    aceitoPorId String
+    aceitoPor   Usuario  @relation(fields: [aceitoPorId], references: [id])
+    aceitoEm    DateTime @default(now())
+    ipAceite    String
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    @@unique([empresaId, modeloContratoId]) // O empresa não pode aceitar o mesmo contrato duas vezes
+    @@index([empresaId])
+}
+
+// ==========================================
+// 5. EQUIPE DA EMPRESA
+// ==========================================
+
+enum UsuarioRole {
+    ADMIN
+    AGENTE
+}
+
+model Usuario {
+    id                String      @id @default(uuid())
+    nome              String
+    email             String      @unique
+    senha             String
+    role              UsuarioRole @default(AGENTE)
+    resetToken        String?
+    resetTokenExpires DateTime?
+
+    tickets          Ticket[]
+    logsAcesso       LogAcesso[]
+    contratosAceitos EmpresaContrato[] // Relacionomento com contratos que este usuário assinou pela empresa
+
+    // Controle do sistema
+    isActive      Boolean   @default(true)
+    ultimoLoginEm DateTime?
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    // Relacionamentos
+    vinculos UsuarioEmpresa[]
+
+    @@index([email])
+}
+
+enum StatusAtendente {
+    ONLINE
+    OFFLINE
+    OCUPADO
+    DISPONIVEL
+    ATENDIMENTO
+}
+
+model UsuarioEmpresa {
+    id String @id @default(uuid())
+
+    usuarioId String
+    usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+    empresaId String
+    empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+    role     UsuarioRole     @default(AGENTE)
+    isActive Boolean         @default(true)
+    status   StatusAtendente @default(OFFLINE)
+
+    criadoEm DateTime @default(now())
+
+    @@unique([usuarioId, empresaId]) // O mesmo email não pode ser adicionado 2x na mesma empresa
+    @@index([empresaId])
+    @@index([usuarioId])
+}
+
+// ==========================================
+// 6. CONTATOS E TAGS (Clientes finais)
+// ==========================================
+
+model Contato {
+    id    String  @id @default(uuid())
+    nome  String
+    email String?
+    phone String?
+
+    isAnonymized Boolean   @default(false)
+    anonymizedAt DateTime?
+
+    empresaId String
+    empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    tickets Ticket[]
+
+    @@unique([email, empresaId]) // Garante unicidade por e-mail
+    @@index([empresaId])
+}
+
+model Tag {
+    id   String  @id @default(uuid())
+    nome String
+    cor  String?
+
+    empresaId String
+    empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    tickets Ticket[]
+
+    @@index([empresaId])
+}
+
+// ==========================================
+// 7. MÁQUINA DE ESTADOS (De-Para)
+// ==========================================
+model StatusExterno {
+    id   String @id @default(uuid()) // ✨ Mudou de Int para String
+    nome String
+
+    empresaId String
+    empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+    statusInternos StatusInterno[]
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    @@unique([nome, empresaId]) // Impede que a empresa crie dois externos com o mesmo nome
+    @@index([empresaId])
+}
+
+model StatusInterno {
+    id    String @id @default(uuid())
+    nome  String
+    ordem Int    @default(0)
+
+    empresaId       String
+    empresa         Empresa       @relation(fields: [empresaId], references: [id])
+    statusExternoId String
+    statusExterno   StatusExterno @relation(fields: [statusExternoId], references: [id])
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    tickets Ticket[]
+
+    @@index([empresaId])
+}
+
+// ==========================================
+// 8. TICKETS (Núcleo de Atendimento)
+// ==========================================
+enum Canal {
+    WEB
+    WHATSAPP
+}
+
+enum Prioridade {
+    BAIXA
+    NORMAL
+    ALTA
+    URGENTE
+}
+
+model Ticket {
+    id        String @id @default(uuid())
+    protocolo String @unique
+
+    contatoId String
+    contato   Contato @relation(fields: [contatoId], references: [id])
+
+    canal      Canal   @default(WEB)
+    whatsappId String? // ID da conversa no WhatsApp para referência
+
+    empresaId String
+    empresa   Empresa @relation(fields: [empresaId], references: [id])
+
+    botAtendendo Boolean @default(true) // Começa sempre com a IA
+
+    atribuidoParaId String?
+    atribuidoPara   Usuario? @relation(fields: [atribuidoParaId], references: [id])
+
+    statusInternoId String
+    statusInterno   StatusInterno @relation(fields: [statusInternoId], references: [id])
+
+    prioridade Prioridade @default(NORMAL)
+    venceEm    DateTime?
+
+    resolvidoEm  DateTime?
+    fechadoPorId String?
+
+    // Controle do sistema
+    isActive Boolean @default(true)
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
+
+    mensagens Mensagem[]
+    tags      Tag[]
+
+    @@index([empresaId])
+    @@index([contatoId])
+}
+
+// ==========================================
+// 9. MENSAGENS E ANEXOS
+// ==========================================
+
+enum TipoRemetente {
+    CLIENTE
+    AGENTE
+    SISTEMA
+    IA
+}
+
+enum TipoMensagem {
+    text
+    image
+    document
+    audio
+    video
+}
+
+model Mensagem {
+    id        String        @id @default(uuid())
+    conteudo  String?       @db.Text
+    tipo      TipoMensagem  @default(text)
+    remetente TipoRemetente
+
+    // Metadata para mensagens do WhatsApp (ex: ID da mensagem para confirmação de leitura)
+    externalId String? @unique
+
+    ticketId String
+    ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+    anexos Anexo[]
+
+    criadoEm DateTime @default(now())
+}
+
+model Anexo {
+    id           String   @id @default(uuid())
+    urlArquivo   String
+    nomeArquivo  String
+    tipoArquivo  String
+    tamanhoBytes Int
+    mediaId      String? // Campo para guardar o ID da Meta
+    mensagemId   String
+    mensagem     Mensagem @relation(fields: [mensagemId], references: [id], onDelete: Cascade)
+
+    criadoEm DateTime @default(now())
+}
+
+// ==========================================
+// 10. LOGS
+// ==========================================
+
+model LogAcesso {
+    id         String  @id @default(uuid())
+    enderecoIp String
+    userAgent  String?
+    acao       String
+
+    usuarioId String
+    usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+    criadoEm DateTime @default(now())
+
+    @@index([usuarioId])
+}
+
+// ==========================================
+// 11. CONFIGURAÇÕES GLOBAIS DA PLATAFORMA
+// ==========================================
+model PlatformaConfig {
+    id Int @id @default(1)
+
+    // Gerais
+    nomePlataforma      String  @default("ConnectHQ")
+    cnpj                String? @unique
+    telefoneContato     String?
+    emailContato        String  @default("contato@connecthq.com")
+    endereco            String?
+    numeroEndereco      String?
+    complementoEndereco String?
+    cidade              String?
+    estado              String?
+    cep                 String?
+    emailFinanceiro     String  @default("financeiro@connecthq.com")
+    emailSuporte        String  @default("suporte@connecthq.com")
+
+    // Integrações
+    paymentGateway String? @default("asaas")
+    gatewayApiKey  String?
+
+    // SMTP (Serviço de E-mail)
+    smtpHost    String?
+    smtpPort    Int?
+    smtpUsuario String?
+    smtpPass    String?
+    smtpSecure  Boolean @default(false)
+
+    // Storage
+    storageDriver String @default("local") // "local", "s3", "azure", "minio", etc.
+    storageConfig Json? // Aqui guardamos { bucket: "...", key: "..." } ou { path: "..." }
+
+    // Auditoria
+    criadoEm      DateTime  @default(now())
+    criadoPor     String?
+    atualizadoEm  DateTime?
+    atualizadoPor String?
+    deletadoEm    DateTime?
+    deletadoPor   String?
 }

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Inter", system-ui, sans-serif;
+    /* Caso tenha cores da sua marca, elas continuam aqui */
+    --color-blue-600: #4338ca;
+    --color-blue-500: #4f46e5;
+}

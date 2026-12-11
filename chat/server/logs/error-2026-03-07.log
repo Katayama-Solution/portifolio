@@ -1,0 +1,21 @@
+[2026-03-07 11:12:48] error: Erro na validação do token do HQ. IP: ::1 | Rota: /api/hq/contracts
+[2026-03-07 11:12:48] error: Erro na validação do token do HQ. IP: ::1 | Rota: /api/hq/contracts
+[2026-03-07 13:17:09] error: Erro crítico ao tentar enviar e-mail para marcos.katayama@outlook.com: [Error: C01CC8EB6A7D0000:error:0A00010B:SSL routines:tls_validate_record_header:wrong version number:../deps/openssl/openssl/ssl/record/methods/tlsany_meth.c:84:
+] {
+  library: 'SSL routines',
+  reason: 'wrong version number',
+  code: 'ESOCKET',
+  command: 'CONN'
+}
+[2026-03-07 13:20:27] error: Erro crítico ao tentar enviar e-mail para marcos.katayama@outlook.com: Error: connect ENETUNREACH 2800:3f0:4003:c01::6c:587 - Local (:::0)
+    at internalConnect (node:net:1110:16)
+    at defaultTriggerAsyncIdScope (node:internal/async_hooks:472:18)
+    at node:net:1356:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+  errno: -101,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '2800:3f0:4003:c01::6c',
+  port: 587,
+  command: 'CONN'
+}
