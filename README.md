@@ -1,6 +1,6 @@
 # 🚀 Marcos Katayama | Desenvolvedor Fullstack
 
-Desenvolvo sistemas web desde 2019, com experiência em automação de processos, integração de APIs e construção de interfaces. Sou proprietário da Katayama Solution e criador da NTKT, uma plataforma SaaS de atendimento.
+Desenvolvo sistemas web com React, automatizo processos com Python e integro APIs e agentes de IA a aplicações. Criei a NTKT, uma plataforma SaaS que centraliza atendimentos do WhatsApp e do site, com gestão de tickets e a Nati, agente de IA para atendimento ao cliente.
 
 ## 👨‍💻 Sobre mim
 
