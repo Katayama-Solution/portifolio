@@ -26,23 +26,31 @@ Desenvolvo sistemas web desde 2019, com experiência em automação de processos
 ![PostgreSQL](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
 
+### Inteligência artificial
+
+![Claude Code](https://img.shields.io/badge/claude_code-D97757?style=for-the-badge&logo=claude&logoColor=white)
+![ChatGPT Codex](https://img.shields.io/badge/chatgpt_codex-412991?style=for-the-badge)
+![Gemini API](https://img.shields.io/badge/gemini_api-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+
 ---
 
 ## 📂 Portfólio de projetos
 
-| Projeto                                                    | Status         | Descrição                                                                                            | Tecnologias e integrações                         |
-| :--------------------------------------------------------- | :------------- | :--------------------------------------------------------------------------------------------------- | :------------------------------------------------ |
-| **[NTKT](#ntkt)**                                          | 🚀 Em produção | SaaS de atendimento multicanal com agente de IA, tickets, pedidos e agenda.                          | WhatsApp Business API, integração com IA          |
-| **[Vitali Sênior](#vitali-s%C3%AAnior)**                   | ✅ Concluído   | Site institucional de acompanhamento hospitalar e domiciliar para idosos em Maringá.                 | Dados estruturados, WebP, WhatsApp                |
-| **[Product Store](./api-consumer)**                        | ✅ Concluído   | Vitrine de e-commerce com filtros em tempo real, paginação e alternância de layout.                  | React, TypeScript, Tailwind CSS, Lucide           |
-| **[Finanças Pro](./financas-dashboard)**                   | ✅ Concluído   | Painel financeiro com armazenamento local e visualização de dados.                                   | Next.js, Zustand, Recharts                        |
-| **[Katayama Solution](https://www.katayamasolution.com/)** | ✅ Concluído   | Site da empresa com apresentação de serviços e projetos e integração de IA para geração de conteúdo. | Next.js, Tailwind CSS, OpenAI API, GitHub Actions |
-| **Kralen Web**                                             | ✅ Concluído   | Plataforma de automação de vendas.                                                                   | Python, TypeScript, APIs                          |
-| **kIwi**                                                   | ✅ Concluído   | Plataforma interna de gerenciamento e automação de tarefas de TI.                                    | Python, TypeScript, APIs                          |
+| Projeto                                                    | Status       | Descrição                                                                                            | Tecnologias e integrações                         |
+| :--------------------------------------------------------- | :----------- | :--------------------------------------------------------------------------------------------------- | :------------------------------------------------ |
+| **[NTKT](#ntkt)**                                          | ✅ Concluído | SaaS de atendimento multicanal com agente de IA, tickets, pedidos e agenda.                          | WhatsApp Business API, Gemini API                 |
+| **[Vitali Sênior](#vitali-s%C3%AAnior)**                   | ✅ Concluído | Site institucional de acompanhamento hospitalar e domiciliar para idosos em Maringá.                 | Dados estruturados, WebP, WhatsApp                |
+| **[Product Store](./api-consumer)**                        | ✅ Concluído | Vitrine de e-commerce com filtros em tempo real, paginação e alternância de layout.                  | React, TypeScript, Tailwind CSS, Lucide           |
+| **[Finanças Pro](./financas-dashboard)**                   | ✅ Concluído | Painel financeiro com armazenamento local e visualização de dados.                                   | Next.js, Zustand, Recharts                        |
+| **[Katayama Solution](https://www.katayamasolution.com/)** | ✅ Concluído | Site da empresa com apresentação de serviços e projetos e integração de IA para geração de conteúdo. | Next.js, Tailwind CSS, OpenAI API, GitHub Actions |
+| **Kralen Web**                                             | ✅ Concluído | Plataforma de automação de vendas.                                                                   | Python, TypeScript, APIs                          |
+| **kIwi**                                                   | ✅ Concluído | Plataforma interna de gerenciamento e automação de tarefas de TI.                                    | Python, TypeScript, APIs                          |
 
 ### NTKT
 
 Desenvolvi a NTKT para ajudar pequenas e médias empresas a centralizar o atendimento de WhatsApp, Instagram, Messenger e chat do site em um só lugar. A Nati, agente de IA da plataforma, responde dúvidas, agenda horários, abre tickets e anota pedidos seguindo as regras de cada loja. Quando precisa, passa a conversa para a equipe.
+
+A Nati usa a Gemini API. No desenvolvimento da plataforma, usei Claude Code e ChatGPT Codex como assistentes de código.
 
 [Conheça a NTKT](https://www.ntkt.com.br/)
 
