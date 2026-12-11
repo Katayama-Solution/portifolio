@@ -1,0 +1,130 @@
+[2026-03-26 19:12:05] error: Erro na validação do token do Usuário: TokenExpiredError: jwt expired
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:190:21
+    at getSecret (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:101:10)
+    at authUsuario (/home/marcos/GitKatayama/portifolio/chat/server/src/shared/middlewares/authUsuario.ts:31:29)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:342:13)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:297:9
+    at processParams (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:582:12)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:291:5)
+    at Function.handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:186:3) {
+  expiredAt: 2026-03-26T11:51:13.000Z
+}
+[2026-03-26 19:12:05] error: Erro na validação do token do Usuário: TokenExpiredError: jwt expired
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:190:21
+    at getSecret (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:101:10)
+    at authUsuario (/home/marcos/GitKatayama/portifolio/chat/server/src/shared/middlewares/authUsuario.ts:31:29)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:342:13)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:297:9
+    at processParams (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:582:12)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:291:5)
+    at Function.handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:186:3) {
+  expiredAt: 2026-03-26T11:51:13.000Z
+}
+[2026-03-26 21:05:23] error: Erro no Widget Message: PrismaClientKnownRequestError: 
+Invalid `db.ticket.create()` invocation in
+/home/marcos/GitKatayama/portifolio/chat/server/src/modules/chat/controllers/WidgetController.ts:47:42
+
+  44     where: { empresaId: empresa.id },
+  45 })
+  46 
+→ 47 ticket = await db.ticket.create(
+Foreign key constraint violated on the constraint: `Ticket_statusInternoId_fkey`
+    at zr.handleRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:8172)
+    at zr.handleAndLogRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7467)
+    at zr.request (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7174)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:79:5816)
+    at async WidgetController.storeMessage (/home/marcos/GitKatayama/portifolio/chat/server/src/modules/chat/controllers/WidgetController.ts:47:26) {
+  code: 'P2003',
+  meta: {
+    modelName: 'Ticket',
+    driverAdapterError: DriverAdapterError: ForeignKeyConstraintViolation
+        at PrismaPgAdapter.onError (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:651:11)
+        at PrismaPgAdapter.performIO (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:646:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async PrismaPgAdapter.queryRaw (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:566:30)
+        at async o (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:25519)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43522)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43962)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:45151)
+        at async e.run (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:42242)
+        at async e.execute (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:61:815) {
+      cause: [Object]
+    }
+  },
+  clientVersion: '7.4.0'
+}
+[2026-03-26 21:07:24] error: Erro no Widget Message: PrismaClientKnownRequestError: 
+Invalid `db.ticket.create()` invocation in
+/home/marcos/GitKatayama/portifolio/chat/server/src/modules/chat/controllers/WidgetController.ts:47:42
+
+  44     where: { empresaId: empresa.id },
+  45 })
+  46 
+→ 47 ticket = await db.ticket.create(
+Foreign key constraint violated on the constraint: `Ticket_statusInternoId_fkey`
+    at zr.handleRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:8172)
+    at zr.handleAndLogRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7467)
+    at zr.request (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7174)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:79:5816)
+    at async WidgetController.storeMessage (/home/marcos/GitKatayama/portifolio/chat/server/src/modules/chat/controllers/WidgetController.ts:47:26) {
+  code: 'P2003',
+  meta: {
+    modelName: 'Ticket',
+    driverAdapterError: DriverAdapterError: ForeignKeyConstraintViolation
+        at PrismaPgAdapter.onError (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:651:11)
+        at PrismaPgAdapter.performIO (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:646:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async PrismaPgAdapter.queryRaw (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:566:30)
+        at async o (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:25519)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43522)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43962)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:45151)
+        at async e.run (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:42242)
+        at async e.execute (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:61:815) {
+      cause: [Object]
+    }
+  },
+  clientVersion: '7.4.0'
+}
+[2026-03-26 21:10:52] error: Empresa 8a5fbf46-f271-4268-ba73-54d8313a5285 não possui Status Internos configurados.
+[2026-03-26 21:20:19] error: Erro no Widget Message: PrismaClientKnownRequestError: 
+Invalid `db.contato.upsert()` invocation in
+/home/marcos/GitKatayama/portifolio/chat/server/src/modules/chat/controllers/WidgetController.ts:22:46
+
+  19 
+  20 // 2. Localizar ou criar o Contato (usando e-mail como chave única por empresa)
+  21 // Se o visitante mudar o nome mas manter o e-mail, o upsert atualiza o nome.
+→ 22 const contato = await db.contato.upsert(
+Unique constraint failed on the fields: (`phone`, `"empresaId"`)
+    at zr.handleRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:8172)
+    at zr.handleAndLogRequestError (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7467)
+    at zr.request (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:69:7174)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async a (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:79:5816)
+    at async WidgetController.storeMessage (/home/marcos/GitKatayama/portifolio/chat/server/src/modules/chat/controllers/WidgetController.ts:22:29) {
+  code: 'P2002',
+  meta: {
+    modelName: 'Contato',
+    driverAdapterError: DriverAdapterError: UniqueConstraintViolation
+        at PrismaPgAdapter.onError (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:651:11)
+        at PrismaPgAdapter.performIO (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:646:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async PrismaPgAdapter.queryRaw (file:///home/marcos/GitKatayama/portifolio/chat/server/node_modules/@prisma/adapter-pg/dist/index.mjs:566:30)
+        at async o (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:25519)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43522)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:43962)
+        at async e.interpretNode (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:45151)
+        at async e.run (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:15:42242)
+        at async e.execute (/home/marcos/GitKatayama/portifolio/chat/server/src/generated/prisma/runtime/client.js:61:815) {
+      cause: [Object]
+    }
+  },
+  clientVersion: '7.4.0'
+}
+[2026-03-26 21:24:41] error: Empresa 8a5fbf46-f271-4268-ba73-54d8313a5285 não possui Status Internos configurados.

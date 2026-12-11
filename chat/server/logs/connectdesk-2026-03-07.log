@@ -1,0 +1,139 @@
+[2026-03-07 11:12:48] info: [GET] /api/hq/contracts
+[2026-03-07 11:12:48] error: Erro na validação do token do HQ. IP: ::1 | Rota: /api/hq/contracts
+[2026-03-07 11:12:48] info: [GET] /api/hq/contracts
+[2026-03-07 11:12:48] error: Erro na validação do token do HQ. IP: ::1 | Rota: /api/hq/contracts
+[2026-03-07 11:15:36] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 11:15:36] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 11:16:00] info: [POST] /api/hq/auth/login
+[2026-03-07 11:16:00] info: Login realizado com sucesso no HQ. AdminID: 8d078b9c-9297-476c-91d8-faba2dc8db70
+[2026-03-07 11:16:00] info: [GET] /api/hq/dashboard
+[2026-03-07 11:16:00] info: [GET] /api/hq/dashboard
+[2026-03-07 11:16:09] info: [GET] /api/hq/staff
+[2026-03-07 11:16:09] info: [GET] /api/hq/staff
+[2026-03-07 11:23:57] info: [GET] /api/hq/staff
+[2026-03-07 11:23:57] info: [GET] /api/hq/staff
+[2026-03-07 11:27:30] info: [GET] /api/hq/staff
+[2026-03-07 11:27:30] info: [GET] /api/hq/staff
+[2026-03-07 11:29:38] info: [GET] /api/hq/staff
+[2026-03-07 11:29:51] info: [GET] /api/hq/staff
+[2026-03-07 11:29:51] info: [GET] /api/hq/staff
+[2026-03-07 11:29:56] info: [GET] /api/hq/contracts
+[2026-03-07 11:29:56] info: [GET] /api/hq/contracts
+[2026-03-07 11:29:57] info: [GET] /api/hq/dashboard
+[2026-03-07 11:29:57] info: [GET] /api/hq/dashboard
+[2026-03-07 11:29:58] info: [GET] /api/hq/tenants
+[2026-03-07 11:29:58] info: [GET] /api/hq/plans
+[2026-03-07 11:29:58] info: [GET] /api/hq/plans
+[2026-03-07 11:29:58] info: [GET] /api/hq/tenants
+[2026-03-07 11:29:59] info: [GET] /api/hq/staff
+[2026-03-07 11:29:59] info: [GET] /api/hq/staff
+[2026-03-07 11:30:13] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:13] info: [GET] /api/hq/invoices
+[2026-03-07 11:30:13] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:13] info: [GET] /api/hq/invoices
+[2026-03-07 11:30:15] info: [GET] /api/hq/plans
+[2026-03-07 11:30:15] info: [GET] /api/hq/plans
+[2026-03-07 11:30:16] info: [GET] /api/hq/dashboard
+[2026-03-07 11:30:16] info: [GET] /api/hq/dashboard
+[2026-03-07 11:30:17] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:17] info: [GET] /api/hq/plans
+[2026-03-07 11:30:17] info: [GET] /api/hq/plans
+[2026-03-07 11:30:17] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:18] info: [GET] /api/hq/plans
+[2026-03-07 11:30:18] info: [GET] /api/hq/plans
+[2026-03-07 11:30:18] info: [GET] /api/hq/staff
+[2026-03-07 11:30:18] info: [GET] /api/hq/staff
+[2026-03-07 11:30:21] info: [GET] /api/hq/contracts
+[2026-03-07 11:30:21] info: [GET] /api/hq/contracts
+[2026-03-07 11:30:27] info: [GET] /api/hq/staff
+[2026-03-07 11:30:27] info: [GET] /api/hq/staff
+[2026-03-07 11:30:42] info: [GET] /api/hq/plans
+[2026-03-07 11:30:42] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:42] info: [GET] /api/hq/plans
+[2026-03-07 11:30:42] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:54] info: [GET] /api/hq/contracts
+[2026-03-07 11:30:54] info: [GET] /api/hq/contracts
+[2026-03-07 11:30:57] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:57] info: [GET] /api/hq/plans
+[2026-03-07 11:30:57] info: [GET] /api/hq/tenants
+[2026-03-07 11:30:57] info: [GET] /api/hq/plans
+[2026-03-07 11:44:51] info: [GET] /api/hq/tenants
+[2026-03-07 11:44:51] info: [GET] /api/hq/plans
+[2026-03-07 11:44:51] info: [GET] /api/hq/plans
+[2026-03-07 11:44:51] info: [GET] /api/hq/tenants
+[2026-03-07 12:08:54] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 12:08:54] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 12:15:56] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 12:15:56] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 12:23:05] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 12:23:05] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 12:23:23] info: [POST] /api/hq/auth/login
+[2026-03-07 12:23:23] info: Login realizado com sucesso no HQ. AdminID: 8d078b9c-9297-476c-91d8-faba2dc8db70
+[2026-03-07 12:23:23] info: [GET] /api/hq/dashboard
+[2026-03-07 12:23:23] info: [GET] /api/hq/dashboard
+[2026-03-07 12:23:49] info: [GET] /api/hq/settings
+[2026-03-07 12:23:49] info: [GET] /api/hq/settings
+[2026-03-07 12:46:39] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 12:46:39] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 12:46:52] info: [GET] /api/hq/settings
+[2026-03-07 12:46:52] info: [GET] /api/hq/settings
+[2026-03-07 12:57:47] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 12:57:47] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 12:57:58] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 12:57:58] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 12:58:46] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 12:58:46] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 13:01:13] info: [GET] /api/hq/settings
+[2026-03-07 13:01:13] info: [GET] /api/hq/settings
+[2026-03-07 13:03:32] info: [PUT] /api/hq/settings
+[2026-03-07 13:03:32] info: Configurações globais atualizadas com sucesso.
+[2026-03-07 13:05:30] info: [GET] /api/hq/contracts
+[2026-03-07 13:05:30] info: [GET] /api/hq/contracts
+[2026-03-07 13:05:44] info: [GET] /api/hq/dashboard
+[2026-03-07 13:05:44] info: [GET] /api/hq/dashboard
+[2026-03-07 13:05:48] info: [GET] /api/hq/dashboard
+[2026-03-07 13:05:48] info: [GET] /api/hq/dashboard
+[2026-03-07 13:05:49] info: [GET] /api/hq/plans
+[2026-03-07 13:05:50] info: [GET] /api/hq/plans
+[2026-03-07 13:05:51] info: [GET] /api/hq/tenants
+[2026-03-07 13:05:51] info: [GET] /api/hq/invoices
+[2026-03-07 13:05:51] info: [GET] /api/hq/tenants
+[2026-03-07 13:05:51] info: [GET] /api/hq/invoices
+[2026-03-07 13:05:51] info: [GET] /api/hq/staff
+[2026-03-07 13:05:51] info: [GET] /api/hq/staff
+[2026-03-07 13:12:41] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 13:12:41] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 13:13:35] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 13:13:35] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 13:15:17] info: [GET] /api/hq/staff
+[2026-03-07 13:16:44] info: [GET] /api/hq/staff
+[2026-03-07 13:16:44] info: [GET] /api/hq/staff
+[2026-03-07 13:17:04] info: [DELETE] /api/hq/staff/81515d97-1f76-411f-ae8b-1358c3597c3e
+[2026-03-07 13:17:04] info: Staff inativado com sucesso. ID: 81515d97-1f76-411f-ae8b-1358c3597c3e
+[2026-03-07 13:17:09] info: [POST] /api/hq/staff/8d078b9c-9297-476c-91d8-faba2dc8db70/resend-email
+[2026-03-07 13:17:09] error: Erro crítico ao tentar enviar e-mail para marcos.katayama@outlook.com: [Error: C01CC8EB6A7D0000:error:0A00010B:SSL routines:tls_validate_record_header:wrong version number:../deps/openssl/openssl/ssl/record/methods/tlsany_meth.c:84:
+] {
+  library: 'SSL routines',
+  reason: 'wrong version number',
+  code: 'ESOCKET',
+  command: 'CONN'
+}
+[2026-03-07 13:17:09] info: E-mail de recuperação forçado enviado para o staff ID 8d078b9c-9297-476c-91d8-faba2dc8db70
+[2026-03-07 13:19:50] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 13:19:50] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 13:20:20] info: 🚀 Servidor ConnectDesk rodando na porta 3333
+[2026-03-07 13:20:20] info: 🛡️  ConnectHQ API disponível em http://localhost:3333/api/hq
+[2026-03-07 13:20:26] info: [POST] /api/hq/staff/8d078b9c-9297-476c-91d8-faba2dc8db70/resend-email
+[2026-03-07 13:20:27] error: Erro crítico ao tentar enviar e-mail para marcos.katayama@outlook.com: Error: connect ENETUNREACH 2800:3f0:4003:c01::6c:587 - Local (:::0)
+    at internalConnect (node:net:1110:16)
+    at defaultTriggerAsyncIdScope (node:internal/async_hooks:472:18)
+    at node:net:1356:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+  errno: -101,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '2800:3f0:4003:c01::6c',
+  port: 587,
+  command: 'CONN'
+}
+[2026-03-07 13:20:27] warn: Tentativa de reenvio de e-mail falhou para o staff ID 8d078b9c-9297-476c-91d8-faba2dc8db70

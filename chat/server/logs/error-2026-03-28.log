@@ -1,0 +1,26 @@
+[2026-03-28 11:12:30] error: Erro na validação do token do HQ: TokenExpiredError: jwt expired
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:190:21
+    at getSecret (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:101:10)
+    at authStaff (/home/marcos/GitKatayama/portifolio/chat/server/src/shared/middlewares/authStaff.ts:27:29)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:117:3)
+    at handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:295:15 {
+  expiredAt: 2026-03-28T12:28:11.000Z
+}
+[2026-03-28 11:12:23] error: Erro na validação do token do HQ: TokenExpiredError: jwt expired
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:190:21
+    at getSecret (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:97:14)
+    at module.exports [as verify] (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/jsonwebtoken/verify.js:101:10)
+    at authStaff (/home/marcos/GitKatayama/portifolio/chat/server/src/shared/middlewares/authStaff.ts:27:29)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at next (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/route.js:117:3)
+    at handle (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/lib/layer.js:152:17)
+    at /home/marcos/GitKatayama/portifolio/chat/server/node_modules/router/index.js:295:15 {
+  expiredAt: 2026-03-28T12:28:11.000Z
+}
