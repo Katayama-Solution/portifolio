@@ -6,7 +6,7 @@ Desenvolvo sistemas web desde 2019, com experiência em automação de processos
 
 - **Formação:** Análise e Desenvolvimento de Sistemas, Marketing e mestrado em Desenvolvimento de Sistemas com Python pela UniCesumar.
 - **Experiência na Kralen Sistemas:** desenvolvimento de plataformas de força de vendas e integrações com Bling, Wix e Mercado Pago.
-- **Foco atual:** interfaces web com React e Next.js, desenvolvimento mobile com React Native e automação com Python.
+- **Foco atual:** automação de processos com Python e IA, desenvolvimento de agentes conversacionais, interfaces web com React e Next.js e aplicativos mobile com React Native.
 
 ---
 
